@@ -21,6 +21,9 @@ export default function Document() {
       <body className="h-full bg-white">
         <Main />
         <NextScript />
+        {process.env.NODE_ENV === "development" && (
+          <script src="/vibegarden/bubble.js" defer />
+        )}
       </body>
     </Html>
   );

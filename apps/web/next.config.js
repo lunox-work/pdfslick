@@ -16,4 +16,10 @@ const nextConfig = {
   },
 }
 
-module.exports = withMarkdoc()(nextConfig)
+const siteConfig = withMarkdoc()(nextConfig)
+
+// Vibegarden's garden at /vibegarden, in `next dev` only
+module.exports =
+  process.env.NODE_ENV === 'development'
+    ? require('vibegarden/next/config').withVibegarden(siteConfig)
+    : siteConfig
